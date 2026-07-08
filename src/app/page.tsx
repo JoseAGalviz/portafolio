@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative z-10">
+    <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16">
       <Nav />
       <main>
         <Hero />

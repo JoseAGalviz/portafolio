@@ -1,13 +1,11 @@
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-6 py-8 font-mono text-xs text-ink-faint">
-        <span className="led text-amber" />
-        <span>
-          © {new Date().getFullYear()} Jose A. Galviz — sistema en línea · construido con
-          Next.js + TailwindCSS
-        </span>
-      </div>
+    <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-7 font-mono text-[11px] tracking-wide text-muted uppercase">
+      <span>Jose A. Galviz — Ingeniero Full-Stack</span>
+      <span>Construido con Next.js + TailwindCSS · {new Date().getFullYear()}</span>
+      <a href="#top" className="text-muted transition-colors hover:text-accent">
+        Volver arriba ↑
+      </a>
     </footer>
   );
 }

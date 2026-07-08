@@ -1,103 +1,58 @@
 import type { Project } from "@/data/projects";
-import TiltCard from "./TiltCard";
-import ProjectIcon from "./ProjectIcon";
-import PhoneMockup, { SyncWareAppScreen, FinanzasAppScreen } from "./PhoneMockup";
+import { TextToSqlMockup, ProfitApiMockup, AuditoriaMockup, CrmMockup } from "./ProjectMockups";
 
-const phoneBanners: Record<string, { badges: Parameters<typeof PhoneMockup>[0]["badges"]; Screen: () => React.JSX.Element }> = {
-  syncwareapp: {
-    Screen: SyncWareAppScreen,
-    badges: [
-      { label: "Offline-first", value: "Sync automático", side: "left", offset: "top-3" },
-      { label: "Campo", value: "GPS + escaneo", side: "right", offset: "bottom-3" },
-    ],
-  },
-  "finanzas-app": {
-    Screen: FinanzasAppScreen,
-    badges: [
-      { label: "100% offline", value: "Sin backend", side: "left", offset: "top-3" },
-      { label: "Multi-moneda", value: "USD · COP · VES", side: "right", offset: "bottom-3" },
-    ],
-  },
+const mockups: Record<string, () => React.JSX.Element> = {
+  "text-to-sql-erp": TextToSqlMockup,
+  "profit-api": ProfitApiMockup,
+  "sistema-auditoria": AuditoriaMockup,
+  "crm-pro": CrmMockup,
 };
 
-function extFor(stack: string[]) {
-  if (stack.some((s) => s.includes("Python"))) return ".py";
-  if (stack.some((s) => s.includes("PHP"))) return ".php";
-  if (stack.some((s) => s.includes("TypeScript"))) return ".ts";
-  if (stack.some((s) => s.includes("React Native"))) return ".jsx";
-  return ".js";
-}
+export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const Mockup = mockups[project.id];
 
-export default function ProjectCard({
-  project,
-  className = "",
-}: {
-  project: Project;
-  className?: string;
-}) {
   return (
-    <TiltCard
-      className={`panel-corners flex h-full min-w-0 flex-col overflow-hidden rounded-none border bg-panel ${
-        project.featured ? "border-amber/30" : "border-line"
-      } ${className}`}
-    >
-      <div className="flex min-w-0 items-center justify-between gap-3 border-b border-line px-5 py-3">
-        <p className="flex min-w-0 items-center gap-2 truncate font-mono text-xs text-ink-faint">
-          <span className="led text-cyan" />
-          {project.id}
-          <span className="text-ink-faint/70">{extFor(project.stack)}</span>
-        </p>
-        {project.featured && (
-          <span className="shrink-0 rounded-none border border-amber bg-amber/10 px-2 py-0.5 font-mono text-[10px] tracking-widest text-amber uppercase">
-            destacado
-          </span>
-        )}
-      </div>
+    <article className="group grid grid-cols-1 gap-6 border-t border-line py-[clamp(28px,4vw,44px)] transition-[padding,background-color] duration-300 hover:bg-panel hover:pl-4">
+      {Mockup && <Mockup />}
 
-      {phoneBanners[project.id] ? (
-        <div className="panel-grid relative flex h-56 shrink-0 items-center justify-center overflow-hidden border-b border-line bg-base/70 sm:h-64">
-          <PhoneMockup badges={phoneBanners[project.id].badges}>
-            {(() => {
-              const Screen = phoneBanners[project.id].Screen;
-              return <Screen />;
-            })()}
-          </PhoneMockup>
-        </div>
-      ) : (
-        <div className="panel-grid relative flex h-24 shrink-0 items-center justify-center overflow-hidden border-b border-line bg-base/70 sm:h-28">
-          <ProjectIcon id={project.id} className="relative z-10 h-14 w-28 sm:h-16 sm:w-32" />
-        </div>
-      )}
-
-      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-display text-xl font-bold break-words text-ink uppercase">
-          {project.name}
-        </h3>
-        <p className="mt-1 text-sm break-words text-cyan">{project.tagline}</p>
-        <p className="mt-4 text-sm leading-relaxed break-words text-ink-soft">
-          {project.description}
-        </p>
-
-        <ul className="mt-4 min-w-0 space-y-1.5">
-          {project.highlights.map((h) => (
-            <li key={h} className="flex min-w-0 gap-2 text-sm leading-relaxed text-ink-soft">
-              <span className="mt-0.5 shrink-0 text-amber">▸</span>
-              <span className="min-w-0 break-words">{h}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-5 flex min-w-0 flex-wrap gap-2 pt-1">
-          {project.stack.map((s) => (
-            <span
-              key={s}
-              className="rounded-none border border-line px-2 py-0.5 font-mono text-xs break-words text-ink-soft"
-            >
-              {s}
+      <div className="grid grid-cols-1 items-start gap-7 sm:grid-cols-2 lg:gap-16">
+        <div>
+          <div className="mb-3.5 flex items-baseline gap-4">
+            <span className="font-mono text-[13px] text-accent">
+              {String(index).padStart(2, "0")}
             </span>
-          ))}
+            {project.category && (
+              <span className="border border-line px-2.5 py-[3px] font-mono text-[11px] tracking-wide text-muted uppercase">
+                {project.category}
+              </span>
+            )}
+          </div>
+          <h3 className="m-0 mb-2.5 text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.08] font-semibold tracking-[-0.025em] text-ink">
+            {project.name}
+          </h3>
+          <p className="m-0 font-mono text-[13px] leading-snug text-muted">{project.tagline}</p>
+        </div>
+        <div>
+          <p className="m-0 mb-5.5 max-w-[54ch] text-base leading-relaxed text-ink">
+            {project.description}
+          </p>
+          <ul className="m-0 mb-5.5 flex list-none flex-col gap-2.5 p-0">
+            {project.highlights.map((h) => (
+              <li key={h} className="flex gap-3 text-[0.94rem] leading-relaxed text-ink">
+                <span className="shrink-0 font-mono text-accent">→</span>
+                {h}
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-1.5 font-mono text-[11.5px]">
+            {project.stack.map((s) => (
+              <span key={s} className="border border-line px-2.5 py-1 text-muted">
+                {s}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
-    </TiltCard>
+    </article>
   );
 }

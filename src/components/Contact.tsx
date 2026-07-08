@@ -1,37 +1,34 @@
 import CodeSection from "./CodeSection";
 import Reveal from "./Reveal";
 
+const links = [
+  { label: "Email", value: "ing.josearaqueg@gmail.com", href: "mailto:ing.josearaqueg@gmail.com" },
+  { label: "GitHub", value: "@JoseAGalviz ↗", href: "https://github.com/JoseAGalviz" },
+];
+
 export default function Contact() {
   return (
-    <CodeSection id="contacto" index="05" filename="contact.sh">
+    <CodeSection id="contacto" index="05" label="Contacto">
       <Reveal>
-        <div className="panel-corners border border-line bg-panel px-6 py-12 text-center sm:px-10 sm:py-16">
-          <p className="flex items-center justify-center gap-2 font-mono text-xs tracking-[0.3em] text-ink-faint uppercase">
-            <span className="led text-amber" />
-            Transmitir mensaje
-          </p>
-          <h3 className="mt-4 font-display text-3xl font-bold text-ink uppercase sm:text-4xl">
-            ¿Hablamos de tu proyecto?
-          </h3>
-          <p className="mx-auto mt-3 max-w-md text-sm text-ink-soft sm:text-base">
-            Abierto a integraciones ERP, automatización de datos y proyectos full stack.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <h2 className="m-0 max-w-[19ch] text-[clamp(1.9rem,5vw,3.8rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-ink">
+          ¿Construimos algo que tenga que hablar{" "}
+          <span className="text-accent">con todo lo demás?</span>
+        </h2>
+        <div className="mt-10 grid grid-cols-1 gap-px border border-line bg-line sm:mt-16 sm:grid-cols-2">
+          {links.map((l) => (
             <a
-              href="mailto:tecnologia@cristmedicals.com"
-              className="rounded-none border border-amber bg-amber px-6 py-2.5 font-mono text-sm font-semibold tracking-wide text-base uppercase transition-colors hover:bg-transparent hover:text-amber"
+              key={l.label}
+              href={l.href}
+              target={l.href.startsWith("http") ? "_blank" : undefined}
+              rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="flex flex-col gap-2 bg-base p-6 text-ink transition-colors hover:bg-panel"
             >
-              tecnologia@cristmedicals.com
+              <span className="font-mono text-[11px] tracking-wide text-muted uppercase">
+                {l.label}
+              </span>
+              <span className="font-mono text-sm">{l.value}</span>
             </a>
-            <a
-              href="https://github.com/JoseAGalviz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-none border border-cyan/40 px-6 py-2.5 font-mono text-sm text-cyan uppercase transition-colors hover:border-cyan hover:bg-cyan/10"
-            >
-              github.com/JoseAGalviz
-            </a>
-          </div>
+          ))}
         </div>
       </Reveal>
     </CodeSection>

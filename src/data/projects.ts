@@ -7,6 +7,7 @@ export type Project = {
   highlights: string[];
   repo?: string;
   featured?: boolean;
+  category?: string;
 };
 
 export const projects: Project[] = [
@@ -23,6 +24,7 @@ export const projects: Project[] = [
       "Respuesta en lenguaje natural que no inventa datos fuera del resultado de la query",
     ],
     featured: true,
+    category: "IA · Backend",
   },
   {
     id: "profit-api",
@@ -38,6 +40,7 @@ export const projects: Project[] = [
       "Transacciones SQL atómicas al insertar pedidos y verificar niveles de precio",
     ],
     featured: true,
+    category: "Arquitectura · Backend",
   },
   {
     id: "sistema-auditoria",
@@ -53,6 +56,7 @@ export const projects: Project[] = [
       "Batches de hasta 2000 IDs por request para respetar el límite de parámetros de MSSQL",
     ],
     featured: true,
+    category: "Full-Stack · Datos",
   },
   {
     id: "syncwareapp",
@@ -131,6 +135,7 @@ export const projects: Project[] = [
       "Autenticación JWT con rotación de refresh token y verificación en dos pasos (2FA)",
     ],
     featured: true,
+    category: "Full-Stack · Tiempo real",
   },
   {
     id: "finanzas-app",

@@ -10,30 +10,28 @@ const responsibilities = [
 
 export default function Experience() {
   return (
-    <CodeSection id="experiencia" index="03" filename="experience.log">
+    <CodeSection id="experiencia" index="03" label="Experiencia">
       <Reveal>
-        <div className="panel-corners border border-line bg-panel p-5 sm:p-8">
-          <div className="flex items-center gap-2 border-b border-line pb-4">
-            <span className="led text-amber" />
-            <span className="font-mono text-xs tracking-widest text-ink-faint uppercase">
-              Activo — 2025 — presente
-            </span>
-          </div>
-          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-            <p className="font-display text-2xl font-bold text-ink uppercase">
-              Desarrollador Full Stack
-            </p>
-            <p className="font-mono text-xs tracking-wide text-amber uppercase">Crist Medicals</p>
-          </div>
-          <ul className="mt-5 space-y-3">
-            {responsibilities.map((r) => (
-              <li key={r} className="flex min-w-0 gap-3 leading-relaxed text-ink-soft">
-                <span className="shrink-0 text-cyan">▸</span>
-                <span className="min-w-0 text-sm break-words">{r}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="flex items-center gap-2 font-mono text-xs tracking-wide text-muted uppercase">
+          <span className="led text-accent" />
+          Activo — 2025 — presente
         </div>
+        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3">
+          <h3 className="m-0 text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.08] font-semibold tracking-[-0.025em] text-ink">
+            Desarrollador Full Stack
+          </h3>
+          <span className="font-mono text-xs tracking-wide text-accent uppercase">
+            Crist Medicals
+          </span>
+        </div>
+        <ul className="mt-6 m-0 flex list-none flex-col gap-2.5 p-0">
+          {responsibilities.map((r) => (
+            <li key={r} className="flex gap-3 text-[0.94rem] leading-relaxed text-ink">
+              <span className="shrink-0 font-mono text-accent">→</span>
+              {r}
+            </li>
+          ))}
+        </ul>
       </Reveal>
     </CodeSection>
   );
