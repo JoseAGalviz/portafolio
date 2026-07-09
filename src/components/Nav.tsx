@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const links = [
   { href: "#sobre-mi", label: "Sobre" },
   { href: "#skills", label: "Skills" },
@@ -10,9 +12,7 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-y-2.5 border-b border-line bg-base py-4">
       <a href="#top" className="flex items-center gap-3 text-ink">
-        <span className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center border-[1.5px] border-ink font-mono text-[13px] font-semibold tracking-[-0.5px]">
-          JG
-        </span>
+        <Image src="/icon.svg" alt="Jose A. Galviz" width={30} height={30} className="h-[30px] w-[30px] shrink-0" />
         <span className="hidden font-mono text-xs tracking-wide uppercase sm:inline">Jose A. Galviz</span>
       </a>
       <nav className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs tracking-wide uppercase sm:gap-x-6 lg:gap-x-8">
