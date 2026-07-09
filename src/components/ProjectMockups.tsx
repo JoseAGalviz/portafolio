@@ -2,6 +2,10 @@ import type { ReactNode } from "react";
 
 type Badge = { icon: string; label: string; sub: string; pos: "tl" | "br" };
 
+function LiveDot() {
+  return <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-dot-green" />;
+}
+
 function WindowChrome({
   url,
   badges,
@@ -69,7 +73,7 @@ export function TextToSqlMockup() {
       ]}
     >
       <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5 font-mono text-[10px] tracking-wide text-muted">
-        <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-dot-green" />
+        <LiveDot />
         AGENTE · TEXT-TO-SQL
         <span className="ml-auto">ollama · llama3</span>
       </div>
@@ -173,7 +177,7 @@ export function ProfitApiMockup() {
               <span>3</span>
             </div>
             <div className="mt-px flex items-center gap-[7px] font-mono text-[10px]">
-              <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-dot-green" />
+              <LiveDot />
               conectado · heartbeat 30s
             </div>
           </div>
@@ -202,7 +206,7 @@ export function AuditoriaMockup() {
         <div className="flex items-center gap-2 font-mono text-[10px] tracking-wide text-muted">
           AUDITORÍA · VENDEDORES
           <span className="ml-auto inline-flex items-center gap-1.5">
-            <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-dot-green" />3 fuentes
+            <LiveDot />3 fuentes
             sincronizadas
           </span>
         </div>
@@ -313,7 +317,7 @@ export function CrmMockup() {
             ⌘K buscar
           </span>
           <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[9.5px] text-muted">
-            <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-dot-green" />
+            <LiveDot />
             en vivo
           </span>
         </div>

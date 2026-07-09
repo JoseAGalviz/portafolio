@@ -15,20 +15,23 @@ export default function Contact() {
           <span className="text-accent">con todo lo demás?</span>
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-px border border-line bg-line sm:mt-16 sm:grid-cols-2">
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target={l.href.startsWith("http") ? "_blank" : undefined}
-              rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="flex flex-col gap-2 bg-base p-6 text-ink transition-colors hover:bg-panel"
-            >
-              <span className="font-mono text-[11px] tracking-wide text-muted uppercase">
-                {l.label}
-              </span>
-              <span className="font-mono text-sm">{l.value}</span>
-            </a>
-          ))}
+          {links.map((l) => {
+            const isExternal = l.href.startsWith("http");
+            return (
+              <a
+                key={l.label}
+                href={l.href}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                className="flex flex-col gap-2 bg-base p-6 text-ink transition-colors hover:bg-panel"
+              >
+                <span className="font-mono text-[11px] tracking-wide text-muted uppercase">
+                  {l.label}
+                </span>
+                <span className="font-mono text-sm">{l.value}</span>
+              </a>
+            );
+          })}
         </div>
       </Reveal>
     </CodeSection>

@@ -17,8 +17,8 @@ export default function Hero() {
       </p>
 
       <h1 className="m-0 max-w-[17ch] text-[clamp(2.3rem,6.2vw,5.2rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-ink">
-        Hago que sistemas que nunca fueron pensados para hablarse{" "}
-        <span className="text-accent">se entiendan.</span>
+        Conecto sistemas que nunca fueron diseñados para{" "}
+        <span className="text-accent">integrarse.</span>
       </h1>
 
       <p className="mt-7 max-w-[56ch] text-[clamp(1rem,1.4vw,1.16rem)] leading-relaxed text-muted sm:mt-10">
