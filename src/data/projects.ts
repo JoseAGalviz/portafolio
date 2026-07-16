@@ -70,6 +70,7 @@ export const projects: Project[] = [
       "Escaneo de códigos de barra para validar despachos y recepciones",
       "Integración en tiempo real con Profit Plus y Bitrix24",
     ],
+    repo: "https://github.com/JoseAGalviz/SyncWareApp",
   },
   {
     id: "api-app",
@@ -136,6 +137,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     category: "Full-Stack · Tiempo real",
+    repo: "https://github.com/JoseAGalviz/CRM-2.0",
   },
   {
     id: "finanzas-app",
@@ -149,6 +151,7 @@ export const projects: Project[] = [
       "Multi-moneda (USD/COP/VES) con patrimonio neto, presupuestos y metas de ahorro",
       "Fotos de recibos, notificaciones locales y exportación/importación de respaldo en CSV/JSON",
     ],
+    repo: "https://github.com/JoseAGalviz/FinanzasApp",
   },
   {
     id: "profit-a2",

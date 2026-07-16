@@ -27,8 +27,18 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               </span>
             )}
           </div>
-          <h3 className="m-0 mb-2.5 text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.08] font-semibold tracking-[-0.025em] text-ink">
+          <h3 className="m-0 mb-2.5 flex items-center gap-3 text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.08] font-semibold tracking-[-0.025em] text-ink">
             {project.name}
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 font-mono text-[13px] font-normal tracking-wide text-accent uppercase hover:underline"
+              >
+                Repo ↗
+              </a>
+            )}
           </h3>
           <p className="m-0 font-mono text-[13px] leading-snug text-muted">{project.tagline}</p>
         </div>
